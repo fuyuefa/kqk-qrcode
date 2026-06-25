@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>牙体修复组治疗注意事项</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            background: #eef6ff;
+            padding: 16px;
+            min-height: 100vh;
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #f8fbff;
+            border-radius: 16px;
+            padding: 20px 16px;
+            box-shadow: 0 2px 12px #d7e8fc;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2b78c9;
+            margin-bottom: 24px;
+            font-size: 22px;
+            font-weight: bold;
+            line-height: 1.4;
+        }
+
+        .btn-item {
+            width: 100%;
+            background: #73a8e0;
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            padding: 16px 18px;
+            text-align: left;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 12px;
+            transition: background 0.25s;
+            min-height: 52px;
+        }
+
+        .btn-item:active {
+            background: #5f98d6;
+        }
+
+        .mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            z-index: 999;
+        }
+
+        .mask.show {
+            display: flex;
+        }
+
+        .pop {
+            width: 100%;
+            max-width: 720px;
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            max-height: 82vh;
+        }
+
+        .pop-header {
+            background: #73a8e0;
+            color: #fff;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .pop-title {
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .pop-close {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0 8px;
+            line-height: 1;
+            font-weight: bold;
+        }
+
+        .pop-body {
+            padding: 18px 16px;
+            overflow-y: auto;
+            line-height: 1.75;
+            color: #333;
+            font-size: 15px;
+        }
+
+        .pop-body ol {
+            padding-left: 22px;
+        }
+
+        .pop-body li {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <h1>牙体修复组治疗注意事项</h1>
+        <button class="btn-item" data-text="充填后注意事项"
+            data-content="治疗后如出现牙齿轻度不适属于正常现象，一般不适情况会在治疗后2-3天消失。||如出现明显疼痛、持续不适，应及时就诊。||龋洞较深者，一个月内避免进食过冷过热的刺激性食物。||若出现自发痛请及时复诊，必要时根管治疗，费用另计。||请注意口腔卫生，保持口腔清洁，定期复查。">充填后注意事项</button>
+
+        <button class="btn-item" data-text="根管治疗后注意事项"
+            data-content="治疗如有轻微的疼痛和肿胀属于正常现象，如果出现明显剧烈疼痛、面部肿胀，应及时就诊。||根管充填后约1-2周复诊进行牙体修复。若长时间未做牙体修复，暂封物松动或脱落产生渗漏，将直接影响根管治疗效果。||根管治疗后，应注意避免用患侧咬硬物，建议及时行冠修复或嵌体，防止牙体崩裂。">根管治疗后注意事项</button>
+
+        <button class="btn-item" data-text="冠或嵌体戴牙后注意事项"
+            data-content="戴入义齿后，牙龈可能出现轻微胀痛或出血，属正常现象，通常短期内可自行缓解，一般无需服药。||禁止用义齿咀嚼骨头、硬壳类硬物，以防义齿崩瓷或损伤天然牙。||使用中如出现崩瓷、松动、脱落，请及时复诊。义齿免费保修期1年。||义齿与邻牙间隙易塞牙，需注重清洁，否则可能引发基牙龋坏、牙周炎症。建议正确使用牙线、牙缝刷清洁修复体边缘。||建议每6-12个月定期复查，检查义齿功能、边缘贴合度及基牙健康状况，并进行全面口腔洁治与维护。">冠或嵌体戴牙后注意事项</button>
+
+        <button class="btn-item" data-text="种植戴牙后注意事项"
+            data-content="戴入义齿后，牙龈可能出现轻微胀痛或出血，属正常现象，通常短期内可自行缓解，一般无需服药。||请勿使用义齿咀嚼过硬食物，保护种植体与牙冠。||佩戴期间出现崩瓷、螺丝松动请及时复诊，义齿免费保修期1年。||清洁不到位易引发种植体周围炎、骨吸收，需坚持使用牙线、牙缝刷、冲牙器清洁。||常规每6个月复查，做牙周专业维护。">种植戴牙后注意事项</button>
+    </div>
+
+    <div class="mask" id="mask">
+        <div class="pop">
+            <div class="pop-header">
+                <span class="pop-title" id="popTitle"></span>
+                <button class="pop-close" id="closeBtn">×</button>
+            </div>
+            <div class="pop-body" id="popContent"></div>
+        </div>
+    </div>
+
+    <script>
+        const mask = document.getElementById('mask');
+        const popTitle = document.getElementById('popTitle');
+        const popContent = document.getElementById('popContent');
+        const closeBtn = document.getElementById('closeBtn');
+        const btns = document.querySelectorAll('.btn-item');
+
+        btns.forEach(btn => {
+            btn.onclick = () => {
+                popTitle.innerText = btn.dataset.text;
+                const arr = btn.dataset.content.split('||');
+                let html = '<ol>';
+                arr.forEach(text => {
+                    html += `<li>${text}</li>`;
+                })
+                html += '</ol>';
+                popContent.innerHTML = html;
+                mask.classList.add('show');
+            }
+        })
+        closeBtn.onclick = () => mask.classList.remove('show');
+        mask.onclick = e => { if (e.target === mask) mask.classList.remove('show'); }
+    </script>
+</body>
+
+</html>

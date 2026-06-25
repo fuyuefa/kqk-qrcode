@@ -3,58 +3,110 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>牙体修复组治疗注意事项</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+    <title>治疗注意事项</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: "Microsoft YaHei", sans-serif;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            height: 100%;
         }
 
         body {
-            background: #eef6ff;
-            padding: 16px;
+            background: #eaf4fc;
             min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
         }
 
         .wrap {
+            flex: 1;
+            width: 100%;
             max-width: 900px;
             margin: 0 auto;
-            background: #f8fbff;
-            border-radius: 16px;
-            padding: 20px 16px;
-            box-shadow: 0 2px 12px #d7e8fc;
+            background: #f7fbff;
+            border-radius: 18px;
+            padding: 22px 16px 16px;
+            box-shadow: 0 4px 20px rgba(93, 173, 226, 0.22);
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
         }
 
         h1 {
+            flex-shrink: 0;
             text-align: center;
-            color: #2b78c9;
-            margin-bottom: 24px;
-            font-size: 22px;
+            color: #5dade2;
+            margin-bottom: 16px;
+            font-size: 24px;
             font-weight: bold;
-            line-height: 1.4;
+            line-height: 1.45;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-list {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            min-height: 0;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 4px;
         }
 
         .btn-item {
+            flex-shrink: 0;
             width: 100%;
-            background: #73a8e0;
+            background: #5dade2;
             color: #fff;
             border: none;
-            border-radius: 14px;
+            border-radius: 16px;
             padding: 16px 18px;
             text-align: left;
-            font-size: 16px;
+            font-size: 18px;
             font-weight: bold;
             cursor: pointer;
-            margin-bottom: 12px;
-            transition: background 0.25s;
-            min-height: 52px;
+            transition: background 0.2s, transform 0.15s;
+            min-height: 58px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 3px 10px rgba(93, 173, 226, 0.4);
+            line-height: 1.45;
         }
 
         .btn-item:active {
-            background: #5f98d6;
+            background: #4a9fd4;
+            transform: scale(0.98);
+        }
+
+        .btn-icon {
+            flex-shrink: 0;
+            width: 38px;
+            height: 38px;
+            color: rgba(255, 255, 255, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .btn-text {
+            flex: 1;
         }
 
         .mask {
@@ -63,7 +115,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.45);
+            background: rgba(0, 0, 0, 0.5);
             display: none;
             align-items: center;
             justify-content: center;
@@ -79,83 +131,104 @@
             width: 100%;
             max-width: 720px;
             background: #fff;
-            border-radius: 16px;
+            border-radius: 18px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            max-height: 82vh;
+            max-height: 85vh;
         }
 
         .pop-header {
-            background: #73a8e0;
+            background: #5dade2;
             color: #fff;
-            padding: 14px 18px;
+            padding: 16px 18px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
         }
 
         .pop-title {
-            font-size: 17px;
+            font-size: 19px;
             font-weight: bold;
+            line-height: 1.45;
+            flex: 1;
         }
 
         .pop-close {
-            background: none;
+            background: rgba(255, 255, 255, 0.2);
             border: none;
             color: #fff;
-            font-size: 24px;
+            font-size: 32px;
             cursor: pointer;
-            padding: 0 8px;
+            min-width: 48px;
+            min-height: 48px;
+            border-radius: 12px;
             line-height: 1;
             font-weight: bold;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pop-close:active {
+            background: rgba(255, 255, 255, 0.35);
         }
 
         .pop-body {
-            padding: 18px 16px;
+            padding: 20px 18px;
             overflow-y: auto;
-            line-height: 1.75;
-            color: #333;
-            font-size: 15px;
+            line-height: 1.85;
+            color: #1a1a1a;
+            font-size: 17px;
         }
 
         .pop-body ol {
-            padding-left: 22px;
+            padding-left: 24px;
         }
 
         .pop-body li {
-            margin-bottom: 10px;
+            margin-bottom: 14px;
+        }
+
+        .pop-body li:last-child {
+            margin-bottom: 0;
         }
     </style>
 </head>
 
 <body>
     <div class="wrap">
-        <h1>牙体修复组治疗注意事项</h1>
-        <button class="btn-item" data-text="充填后注意事项"
-            data-content="治疗后如出现牙齿轻度不适属于正常现象，一般不适情况会在治疗后2-3天消失。||如出现明显疼痛、持续不适，应及时就诊。||龋洞较深者，一个月内避免进食过冷过热的刺激性食物。||若出现自发痛请及时复诊，必要时根管治疗，费用另计。||请注意口腔卫生，保持口腔清洁，定期复查。">充填后注意事项</button>
+        <h1>治疗注意事项</h1>
+        <div class="btn-list">
+            <button class="btn-item" data-text="充填后注意事项"
+                data-content="治疗后如出现牙齿轻度不适属于正常现象，一般不适情况会在治疗后2-3天消失。||如出现明显疼痛、持续不适，应及时就诊。||龋洞较深者，一个月内避免进食过冷过热的刺激性食物。||若出现自发痛请及时复诊，必要时根管治疗，费用另计。||请注意口腔卫生，保持口腔清洁，定期复查。">1.充填后注意事项</button>
 
-        <button class="btn-item" data-text="根管治疗后注意事项"
-            data-content="治疗如有轻微的疼痛和肿胀属于正常现象，如果出现明显剧烈疼痛、面部肿胀，应及时就诊。||根管充填后约1-2周复诊进行牙体修复。若长时间未做牙体修复，暂封物松动或脱落产生渗漏，将直接影响根管治疗效果。||根管治疗后，应注意避免用患侧咬硬物，建议及时行冠修复或嵌体，防止牙体崩裂。">根管治疗后注意事项</button>
+            <button class="btn-item" data-text="根管治疗后注意事项"
+                data-content="治疗如有轻微的疼痛和肿胀属于正常现象，如果出现明显剧烈疼痛、面部肿胀，应及时就诊。||根管充填后约1-2周复诊进行牙体修复。若长时间未做牙体修复，暂封物松动或脱落产生渗漏，将直接影响根管治疗效果。||根管治疗后，应注意避免用患侧咬硬物，建议及时行冠修复或嵌体，防止牙体崩裂。">2.根管治疗后注意事项</button>
 
-        <button class="btn-item" data-text="冠或嵌体戴牙后注意事项"
-            data-content="戴入义齿后，牙龈可能出现轻微胀痛或出血，属正常现象，通常短期内可自行缓解，一般无需服药。||禁止用义齿咀嚼骨头、硬壳类硬物，以防义齿崩瓷或损伤天然牙。||使用中如出现崩瓷、松动、脱落，请及时复诊。义齿免费保修期1年。||义齿与邻牙间隙易塞牙，需注重清洁，否则可能引发基牙龋坏、牙周炎症。建议正确使用牙线、牙缝刷清洁修复体边缘。||建议每6-12个月定期复查，检查义齿功能、边缘贴合度及基牙健康状况，并进行全面口腔洁治与维护。">冠或嵌体戴牙后注意事项</button>
+            <button class="btn-item" data-text="冠或嵌体戴牙后注意事项"
+                data-content="戴入义齿后，牙龈可能出现轻微胀痛或出血，属正常现象，通常短期内可自行缓解，一般无需服药。||禁止用义齿咀嚼骨头、硬壳类硬物，以防义齿崩瓷或损伤天然牙。||使用中如出现崩瓷、松动、脱落，请及时复诊。义齿免费保修期1年。||义齿与邻牙间隙易塞牙，需注重清洁，否则可能引发基牙龋坏、牙周炎症。建议正确使用牙线、牙缝刷清洁修复体边缘。||建议每6-12个月定期复查，检查义齿功能、边缘贴合度及基牙健康状况，并进行全面口腔洁治与维护。">3.冠或嵌体戴牙后注意事项</button>
 
-        <button class="btn-item" data-text="种植戴牙后注意事项"
-            data-content="戴入义齿后，牙龈可能出现轻微胀痛或出血，属正常现象，通常短期内可自行缓解，一般无需服药。||请勿使用义齿咀嚼过硬食物，保护种植体与牙冠。||佩戴期间出现崩瓷、螺丝松动请及时复诊，义齿免费保修期1年。||清洁不到位易引发种植体周围炎、骨吸收，需坚持使用牙线、牙缝刷、冲牙器清洁。||常规每6个月复查，做牙周专业维护。">种植戴牙后注意事项</button>
+            <button class="btn-item" data-text="种植戴牙后注意事项"
+                data-content="戴入义齿后，牙龈可能出现轻微胀痛或出血，属正常现象，通常短期内可自行缓解，一般无需服药。||请勿使用义齿咀嚼过硬食物，保护种植体与牙冠。||佩戴期间出现崩瓷、螺丝松动请及时复诊，义齿免费保修期1年。||清洁不到位易引发种植体周围炎、骨吸收，需坚持使用牙线、牙缝刷、冲牙器清洁。||常规每6个月复查，做牙周专业维护。">4.种植戴牙后注意事项</button>
+        </div>
     </div>
 
     <div class="mask" id="mask">
         <div class="pop">
             <div class="pop-header">
                 <span class="pop-title" id="popTitle"></span>
-                <button class="pop-close" id="closeBtn">×</button>
+                <button class="pop-close" id="closeBtn" aria-label="关闭">×</button>
             </div>
             <div class="pop-body" id="popContent"></div>
         </div>
     </div>
 
     <script>
+        const ICON = '<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M390.286937 282.97998c-17.247826 0-31.233352 13.984503-31.233352 31.233352l0 30.464849c0 17.252943 13.984503 31.233352 31.233352 31.233352s31.233352-13.979386 31.233352-31.233352l0-30.464849C421.520289 296.964482 407.535787 282.97998 390.286937 282.97998z" fill="currentColor"></path><path d="M634.05587 282.97998c-17.247826 0-31.233352 13.984503-31.233352 31.233352l0 30.464849c0 17.252943 13.984503 31.233352 31.233352 31.233352s31.233352-13.979386 31.233352-31.233352l0-30.464849C665.289222 296.964482 651.304719 282.97998 634.05587 282.97998z" fill="currentColor"></path><path d="M588.963882 424.031483c-14.544251-9.31311-33.845853-5.063319-43.148729 9.455349-0.121773 0.193405-13.379729 19.449981-33.967626 19.449981-19.993357 0-32.42755-18.107403-33.271778-19.368116-9.17087-14.436804-28.279067-18.809391-42.828434-9.760295-14.655791 9.099239-19.154245 28.355815-10.04989 43.00649 11.209296 18.046005 41.973974 48.587602 86.150102 48.587602 43.957141 0 75.098395-30.308283 86.571704-48.222281C607.722108 452.652334 603.487667 433.334359 588.963882 424.031483z" fill="currentColor"></path><path d="M747.869009 127.115096c19.652596 0.071631 36.489052 7.060813 54.149271 22.276353 12.988826 12.057617 23.831778 33.672914 31.360242 62.501496 8.04728 30.800493 12.062733 68.098981 11.94096 111.028723 0.061398 23.414269-1.12359 48.700165-3.523243 75.144444-1.555425 17.182334 11.101849 32.371268 28.284183 33.927717 0.960885 0.091074 1.911536 0.132006 2.857071 0.132006 15.977903 0 29.596062-12.190647 31.070646-28.40698 2.572592-28.376281 3.843538-55.613622 3.777023-80.786954 0.14224-48.145533-4.559852-90.816378-13.964036-126.82857-10.69048-40.916898-27.273157-72.033593-49.757241-92.911086-0.132006-0.116657-0.681522-0.604774-0.813528-0.716314-29.382191-25.330922-60.509119-37.70474-94.634334-37.821397l-2.074242-0.020466c-48.369637 0-92.885504 25.417903-140.268674 52.472072-26.560936 15.164375-54.032614 30.841426-80.954777 40.810474-7.940856 2.857071-15.774265 4.306072-23.140023 4.306072-27.227108-0.121773-52.039213-17.314341-81.117482-37.465287l-4.946662-3.420913c-41.180911-28.670993-79.337953-52.405557-129.466654-52.405557-6.231935 0-12.175297 0.60989-17.415648 1.149173l-3.598968 0.361227c-72.984245 7.024997-122.344442 53.529147-138.987494 130.945331-10.090822 46.961568-10.090822 112.883977-10.090822 152.260799-0.005117 16.09456 0.431835 32.523741 1.301645 48.811706 0.914836 17.2335 15.692401 30.440289 32.849152 29.534663 17.223267-0.925069 30.445406-15.626909 29.52443-32.849152-0.808412-15.189957-1.214664-30.490431-1.209548-45.486984 0-36.906561 0-98.670254 8.698103-139.145084 11.051707-51.424206 37.71395-77.446883 83.897805-81.890079l4.001127-0.401136c4.112668-0.421602 8.001231-0.823761 11.224646-0.823761 31.9292 0 58.928111 17.075911 93.719498 41.298592l5.272074 3.65525c34.150798 23.663956 69.466118 48.125067 116.203582 48.338938 14.736633 0 29.683043-2.689249 44.699038-8.093329 32.011064-11.849886 61.749366-28.823466 90.766236-45.390793 39.727817-22.682605 77.248362-44.104497 109.040439-44.104497" fill="currentColor"></path><path d="M865.281115 483.651348c-16.932648-3.213181-33.316803 7.818059-36.576033 24.76708-8.169053 42.417065-18.615986 84.793198-31.05018 125.95876-3.1569 10.462283-6.420223 21.502733-9.790994 32.94125-16.312524 55.257511-34.801621 117.885897-56.797587 165.813466-29.494755 64.255443-48.227398 64.570621-50.362015 64.346517-29.875424-2.745531-54.393841-86.175685-69.049632-136.024-11.372002-38.705534-21.197788-72.124667-35.269271-92.65219-26.703175-38.960337-71.448262-44.145429-101.857852-29.169343-49.198515 24.248264-70.004377 73.863265-88.361467 117.632117-2.785439 6.649444-5.551436 13.237489-8.458649 19.815301l-2.699482 6.212492c-9.378601 21.564132-18.234293 41.939181-26.738991 55.461149-7.990998 12.67774-12.119015 14.447037-12.129248 14.508435-0.010233 0-1.046842-0.061398-4.356214-1.63729-14.56881-6.466272-56.600089-64.062038-92.347245-173.905772-19.912515-59.85318-34.20708-115.079992-43.712571-168.833243-3.004427-16.978696-19.195178-28.294416-36.19434-25.315572-16.983813 2.99931-28.319999 19.205411-25.315572 36.19434 10.039657 56.782238 25.066909 114.89682 45.889143 177.485297 28.574802 87.801718 76.765361 189.462073 125.475759 211.076346 10.181897 4.89038 20.425192 7.381108 30.826076 7.401574 37.19104 0 57.905828-32.869618 64.733327-43.697221 11.036357-17.558911 20.806885-40.037878 31.151487-63.818491l2.622734-6.039553c2.99931-6.771217 5.916756-13.735839 8.860808-20.750603 15.494902-36.94647 30.125111-71.840188 58.378595-85.768409 0.529049-0.243547 12.744255-6.069229 22.718421 8.468882 8.458649 12.343119 17.812691 44.164872 26.855648 74.940806 23.968901 81.559551 51.139727 173.997869 123.279744 180.616614 2.343371 0.213871 4.6366 0.325411 6.918573 0.325411 84.665285-0.020466 127.738289-145.895835 165.849282-275.006378 3.334955-11.305487 6.557346-22.225187 9.68457-32.564673 13.049201-43.210128 24.009833-87.690178 32.585139-132.200928C893.306402 503.293711 882.21888 486.914672 865.281115 483.651348z" fill="currentColor"></path></svg>';
+
         const mask = document.getElementById('mask');
         const popTitle = document.getElementById('popTitle');
         const popContent = document.getElementById('popContent');
@@ -163,20 +236,21 @@
         const btns = document.querySelectorAll('.btn-item');
 
         btns.forEach(btn => {
+            const text = btn.textContent.trim();
+            btn.innerHTML = `<span class="btn-icon">${ICON}</span><span class="btn-text">${text}</span>`;
             btn.onclick = () => {
                 popTitle.innerText = btn.dataset.text;
                 const arr = btn.dataset.content.split('||');
                 let html = '<ol>';
-                arr.forEach(text => {
-                    html += `<li>${text}</li>`;
-                })
+                arr.forEach(t => { html += `<li>${t}</li>`; });
                 html += '</ol>';
                 popContent.innerHTML = html;
                 mask.classList.add('show');
-            }
-        })
+            };
+        });
+
         closeBtn.onclick = () => mask.classList.remove('show');
-        mask.onclick = e => { if (e.target === mask) mask.classList.remove('show'); }
+        mask.onclick = e => { if (e.target === mask) mask.classList.remove('show'); };
     </script>
 </body>
 
